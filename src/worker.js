@@ -74,6 +74,9 @@ const PAGE_STYLE = `
   .brand span { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
   .card { background: #fff; border: 1px solid #e4e6eb; border-radius: 18px; padding: 36px; box-shadow: 0 12px 32px rgba(20, 24, 40, 0.06); }
   h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.18; letter-spacing: -0.02em; }
+  h2 { margin: 22px 0 10px; font-size: 20px; letter-spacing: -0.01em; }
+  ol.steps { margin: 0 0 20px; padding-left: 22px; color: #3a3f4b; }
+  ol.steps li { margin-bottom: 8px; }
   p { margin: 0 0 14px; color: #3a3f4b; }
   ul { margin: 0 0 18px; padding-left: 20px; color: #3a3f4b; }
   li { margin-bottom: 6px; }
@@ -124,6 +127,12 @@ function landingPage() {
         <li>Connect in a few clicks with your SendPulse account</li>
         <li>Free to install and use</li>
       </ul>
+      <h2 id="how-it-works">How it works</h2>
+      <ol class="steps">
+        <li><strong>Install</strong> the app from the SendPulse App Directory and allow access to your SendPulse account.</li>
+        <li><strong>Create a form</strong> in Rewuu Feedback Forms and copy its link.</li>
+        <li><strong>Share it</strong> in your SendPulse emails, chatbots or automation flows.</li>
+      </ol>
       <a class="cta" href="${escapeHtml(REWUU_SIGNUP_URL)}">Open Rewuu</a>
       <p class="muted">Install the app from the SendPulse App Directory. Need help? Email ${escapeHtml(SUPPORT_EMAIL)}.</p>`,
   });
