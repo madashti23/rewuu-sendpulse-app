@@ -88,7 +88,7 @@ const PAGE_STYLE = `
   footer { margin-top: 24px; color: #6b7280; font-size: 14px; }
 `;
 
-function page({ title, status = 'ok', body, statusCode = 200 }) {
+function page({ title, badge = 'Connected', status = 'ok', body, statusCode = 200 }) {
   return html(`<!doctype html>
 <html lang="en">
 <head>
@@ -101,7 +101,7 @@ function page({ title, status = 'ok', body, statusCode = 200 }) {
 <main>
   <div class="brand"><span>Rewuu</span></div>
   <div class="card">
-    <div class="status ${status === 'ok' ? 'ok' : 'err'}">${escapeHtml(status === 'ok' ? 'Connected' : 'Not connected')}</div>
+    <div class="status ${status === 'ok' ? 'ok' : 'err'}">${escapeHtml(badge)}</div>
     <h1>${escapeHtml(title)}</h1>
     ${body}
   </div>
@@ -114,6 +114,7 @@ function page({ title, status = 'ok', body, statusCode = 200 }) {
 function landingPage() {
   return page({
     title: 'Rewuu Feedback Forms for SendPulse',
+    badge: 'SendPulse app',
     body: `
       <p>Rewuu Feedback Forms turns questions into short, natural conversations: customers answer in their own words and Rewuu follows up on what matters to them.</p>
       <p>Connect Rewuu Feedback Forms with SendPulse to share your feedback form link with your SendPulse audience.</p>
@@ -142,6 +143,7 @@ function connectedPage() {
 function expiredPage() {
   return page({
     title: 'This install link has expired',
+    badge: 'Not connected',
     status: 'err',
     statusCode: 422,
     body: `
@@ -153,6 +155,7 @@ function expiredPage() {
 function missingCodePage() {
   return page({
     title: 'Open this app from SendPulse',
+    badge: 'Install from SendPulse',
     status: 'err',
     statusCode: 400,
     body: `
@@ -164,6 +167,7 @@ function missingCodePage() {
 function configErrorPage() {
   return page({
     title: 'Setup is not finished',
+    badge: 'Not connected',
     status: 'err',
     statusCode: 500,
     body: `
