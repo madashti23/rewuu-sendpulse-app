@@ -1,0 +1,22 @@
+# Cloudflare Worker configuration for the Rewuu Feedback Forms SendPulse app.
+# Deploy on the Workers Free plan: one KV namespace, no paid features, zero dependencies.
+
+name = "rewuu-sendpulse"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+REWUU_SITE_URL = "https://rewuu.com"
+REWUU_SIGNUP_URL = "https://rewuu.com/signup"
+REWUU_PRIVACY_URL = "https://rewuu.com/privacy"
+SENDPULSE_OAUTH_URL = "https://api.sendpulse.com/market-service/oauth/authorize"
+
+# KV namespace for installed-account records (install:<id> -> app user keys).
+[[kv_namespaces]]
+binding = "SENDPULSE_KV"
+id = "da75299f448d4cbfaf2355cbbb91f308"
+
+# Secrets — set with `npx wrangler secret put <NAME>` and never commit them:
+#   SENDPULSE_APP_ID       App ID from the SendPulse developer account (App directory > Created > Edit)
+#   SENDPULSE_APP_SECRET   Secret key from the same screen
